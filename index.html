@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora Varejo S.A. — Layout do Escritório | Edifício Robocop, Faria Lima</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primario: #1A1A2E; --acento: #0F3460; --verde: #00B894;
+    --laranja: #E17055; --amarelo: #FDCB6E; --roxo: #6C5CE7;
+    --cinza-bg: #F0F2F5; --branco: #FFFFFF; --texto: #2d3436;
+  }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--cinza-bg); color: var(--texto); }
+  .header { background: var(--primario); color: #fff; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+  .header-logo { display: flex; align-items: center; gap: 14px; }
+  .header-logo .icon { width: 42px; height: 42px; background: var(--verde); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .header-title { font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+  .header-sub { font-size: 12px; color: #a0aec0; margin-top: 2px; }
+  .header-badge { background: rgba(0,184,148,0.15); border: 1px solid var(--verde); color: var(--verde); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .tabs { background: var(--acento); display: flex; padding: 0 32px; gap: 4px; }
+  .tab { padding: 14px 28px; cursor: pointer; color: #a0c4e8; font-size: 14px; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.2s; letter-spacing: 0.3px; }
+  .tab:hover { color: #fff; }
+  .tab.active { color: #fff; border-bottom-color: var(--verde); }
+  .main { display: flex; height: calc(100vh - 115px); overflow: hidden; }
+  .plant-area { flex: 1; overflow: auto; padding: 24px; background: var(--cinza-bg); }
+  .plant-wrapper { background: #fff; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); padding: 20px; min-width: 900px; }
+  .plant-title { font-size: 16px; font-weight: 700; color: var(--primario); margin-bottom: 4px; }
+  .plant-sub { font-size: 12px; color: #718096; margin-bottom: 16px; }
+  svg.planta { width: 100%; height: auto; cursor: default; }
+  svg.planta rect.sala { cursor: pointer; transition: filter 0.15s; }
+  svg.planta rect.sala:hover { filter: brightness(0.88); }
+  svg.planta text { pointer-events: none; font-family: 'Segoe UI', Arial, sans-serif; }
+  .panel { width: 320px; min-width: 320px; background: #fff; border-left: 1px solid #e2e8f0; display: flex; flex-direction: column; overflow: hidden; }
+  .panel-header { background: var(--primario); color: #fff; padding: 20px; }
+  .panel-header h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .panel-header .area-badge { background: rgba(0,184,148,0.2); color: var(--verde); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-top: 4px; }
+  .panel-body { flex: 1; overflow-y: auto; padding: 20px; }
+  .panel-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; text-align: center; color: #a0aec0; }
+  .panel-empty .icon-big { font-size: 48px; margin-bottom: 12px; }
+  .panel-empty p { font-size: 13px; line-height: 1.6; }
+  .info-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0f0f0; }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { font-size: 18px; width: 28px; flex-shrink: 0; margin-top: 1px; }
+  .info-label { font-size: 11px; color: #718096; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .info-value { font-size: 13px; color: var(--texto); line-height: 1.4; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .tag { background: #EBF8FF; color: #2b6cb0; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .legenda { background: #fff; border-top: 1px solid #e2e8f0; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .legenda-title { font-size: 11px; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: 0.5px; margin-right: 8px; }
+  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4a5568; }
+  .leg-cor { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .andar { display: none; }
+  .andar.active { display: block; }
+  .sala-selected { stroke: var(--verde) !important; stroke-width: 3 !important; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-logo">
+    <div class="icon">🏢</div>
+    <div>
+      <div class="header-title">NEXORA VAREJO S.A. — Layout do Escritório</div>
+      <div class="header-sub">Edifício Robocop (Torre B) · Av. Brigadeiro Faria Lima, 3477 · Itaim Bibi · São Paulo/SP</div>
+    </div>
+  </div>
+  <div class="header-badge">📐 Planta Interativa — Clique em qualquer ambiente</div>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="setAndar(0)">🖥️ 8º Andar — TI · Produto · Supply Chain</div>
+  <div class="tab" onclick="setAndar(1)">💼 9º Andar — Financeiro · Fiscal · Adm · Jurídico</div>
+  <div class="tab" onclick="setAndar(2)">👔 10º Andar — Diretoria · RH · Marketing</div>
+</div>
+<div class="main">
+  <div class="plant-area">
+    <div class="andar active" id="andar-0">
+      <div class="plant-wrapper">
+        <div class="plant-title">8º Andar — TI · Produto · Supply Chain · NOC/SOC · CPD</div>
+        <div class="plant-sub">Área total: 1.060 m² · 38 estações TI · 10 estações Produto · 14 estações Supply Chain · CPD local 20m²</div>
+        <svg class="planta" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="960" height="560" rx="8" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="2"/>
+          <rect x="20" y="270" width="960" height="60" fill="#EDF2F7" stroke="none"/>
+          <text x="500" y="305" text-anchor="middle" font-size="11" fill="#A0AEC0" font-weight="600">CORREDOR PRINCIPAL</text>
+          <rect class="sala" id="s8-ti" x="40" y="40" width="380" height="220" rx="6" fill="#BEE3F8" stroke="#63B3ED" stroke-width="1.5" onclick="showInfo('ti')"/>
+          <text x="230" y="110" text-anchor="middle" font-size="13" fill="#2C5282" font-weight="700">OPEN SPACE — TI</text>
+          <text x="230" y="130" text-anchor="middle" font-size="11" fill="#2C5282">320 m² · 38 estações</text>
+          <g fill="#90CDF4" stroke="#63B3ED" stroke-width="0.5">
+            <rect x="55" y="60" width="28" height="18" rx="2"/><rect x="90" y="60" width="28" height="18" rx="2"/><rect x="125" y="60" width="28" height="18" rx="2"/><rect x="160" y="60" width="28" height="18" rx="2"/><rect x="195" y="60" width="28" height="18" rx="2"/><rect x="230" y="60" width="28" height="18" rx="2"/><rect x="265" y="60" width="28" height="18" rx="2"/><rect x="300" y="60" width="28" height="18" rx="2"/><rect x="335" y="60" width="28" height="18" rx="2"/>
+            <rect x="55" y="88" width="28" height="18" rx="2"/><rect x="90" y="88" width="28" height="18" rx="2"/><rect x="125" y="88" width="28" height="18" rx="2"/><rect x="160" y="88" width="28" height="18" rx="2"/><rect x="195" y="88" width="28" height="18" rx="2"/><rect x="230" y="88" width="28" height="18" rx="2"/><rect x="265" y="88" width="28" height="18" rx="2"/><rect x="300" y="88" width="28" height="18" rx="2"/><rect x="335" y="88" width="28" height="18" rx="2"/>
+            <rect x="55" y="116" width="28" height="18" rx="2"/><rect x="90" y="116" width="28" height="18" rx="2"/><rect x="125" y="116" width="28" height="18" rx="2"/><rect x="160" y="116" width="28" height="18" rx="2"/><rect x="195" y="116" width="28" height="18" rx="2"/><rect x="230" y="116" width="28" height="18" rx="2"/><rect x="265" y="116" width="28" height="18" rx="2"/><rect x="300" y="116" width="28" height="18" rx="2"/><rect x="335" y="116" width="28" height="18" rx="2"/>
+            <rect x="55" y="144" width="28" height="18" rx="2"/><rect x="90" y="144" width="28" height="18" rx="2"/><rect x="125" y="144" width="28" height="18" rx="2"/><rect x="160" y="144" width="28" height="18" rx="2"/><rect x="195" y="144" width="28" height="18" rx="2"/><rect x="230" y="144" width="28" height="18" rx="2"/>
+          </g>
+          <text x="230" y="218" text-anchor="middle" font-size="10" fill="#2C5282">ThinkCentre M90s · Dual Monitor 24"</text>
+          <rect class="sala" id="s8-cpd" x="430" y="40" width="140" height="120" rx="6" fill="#FBB6CE" stroke="#FC8181" stroke-width="2" onclick="showInfo('cpd')"/>
+          <text x="500" y="88" text-anchor="middle" font-size="12" fill="#742A2A" font-weight="700">⚡ CPD / RACK</text>
+          <text x="500" y="106" text-anchor="middle" font-size="11" fill="#742A2A">20 m² · 4 Racks 42U</text>
+          <rect x="445" y="52" width="18" height="50" rx="2" fill="#FC8181" stroke="#C53030" stroke-width="1"/><rect x="468" y="52" width="18" height="50" rx="2" fill="#FC8181" stroke="#C53030" stroke-width="1"/><rect x="491" y="52" width="18" height="50" rx="2" fill="#FC8181" stroke="#C53030" stroke-width="1"/><rect x="514" y="52" width="18" height="50" rx="2" fill="#FC8181" stroke="#C53030" stroke-width="1"/>
+          <rect class="sala" id="s8-noc" x="580" y="40" width="200" height="120" rx="6" fill="#FED7AA" stroke="#ED8936" stroke-width="1.5" onclick="showInfo('noc')"/>
+          <text x="680" y="88" text-anchor="middle" font-size="12" fill="#7B341E" font-weight="700">🖥 NOC / SOC</text>
+          <text x="680" y="106" text-anchor="middle" font-size="11" fill="#7B341E">60 m² · 12 lugares · Videowall 55"</text>
+          <rect class="sala" id="s8-hd" x="790" y="40" width="170" height="120" rx="6" fill="#C6F6D5" stroke="#48BB78" stroke-width="1.5" onclick="showInfo('hd')"/>
+          <text x="875" y="88" text-anchor="middle" font-size="12" fill="#22543D" font-weight="700">🎧 HELP DESK</text>
+          <text x="875" y="106" text-anchor="middle" font-size="10" fill="#22543D">40 m² · 8 posições</text>
+          <rect class="sala" id="s8-estq" x="790" y="170" width="170" height="90" rx="6" fill="#E9D8FD" stroke="#9F7AEA" stroke-width="1.5" onclick="showInfo('estoque-ti')"/>
+          <text x="875" y="210" text-anchor="middle" font-size="12" fill="#44337A" font-weight="700">📦 Estoque TI</text>
+          <text x="875" y="228" text-anchor="middle" font-size="10" fill="#44337A">25 m² · Spare Parts</text>
+          <rect class="sala" id="s8-disc" x="580" y="170" width="200" height="90" rx="6" fill="#BEE3F8" stroke="#63B3ED" stroke-width="1.5" onclick="showInfo('discovery')"/>
+          <text x="680" y="210" text-anchor="middle" font-size="12" fill="#2C5282" font-weight="700">🔍 Sala Discovery</text>
+          <text x="680" y="228" text-anchor="middle" font-size="10" fill="#2C5282">25 m² · 6 lug · TV 65"</text>
+          <rect class="sala" id="s8-prod" x="430" y="170" width="140" height="90" rx="6" fill="#FEFCBF" stroke="#D69E2E" stroke-width="1.5" onclick="showInfo('produto')"/>
+          <text x="500" y="210" text-anchor="middle" font-size="12" fill="#744210" font-weight="700">🎨 Produto &amp; UX</text>
+          <text x="500" y="228" text-anchor="middle" font-size="10" fill="#744210">120 m² · 10 est.</text>
+          <rect class="sala" id="s8-sup" x="40" y="340" width="300" height="130" rx="6" fill="#E6FFFA" stroke="#38B2AC" stroke-width="1.5" onclick="showInfo('supply')"/>
+          <text x="190" y="398" text-anchor="middle" font-size="13" fill="#234E52" font-weight="700">📦 Supply Chain</text>
+          <text x="190" y="416" text-anchor="middle" font-size="11" fill="#234E52">180 m² · 14 estações</text>
+          <g fill="#81E6D9" stroke="#38B2AC" stroke-width="0.5">
+            <rect x="55" y="355" width="28" height="18" rx="2"/><rect x="90" y="355" width="28" height="18" rx="2"/><rect x="125" y="355" width="28" height="18" rx="2"/><rect x="160" y="355" width="28" height="18" rx="2"/><rect x="195" y="355" width="28" height="18" rx="2"/><rect x="230" y="355" width="28" height="18" rx="2"/><rect x="265" y="355" width="28" height="18" rx="2"/>
+            <rect x="55" y="383" width="28" height="18" rx="2"/><rect x="90" y="383" width="28" height="18" rx="2"/><rect x="125" y="383" width="28" height="18" rx="2"/><rect x="160" y="383" width="28" height="18" rx="2"/><rect x="195" y="383" width="28" height="18" rx="2"/><rect x="230" y="383" width="28" height="18" rx="2"/><rect x="265" y="383" width="28" height="18" rx="2"/>
+          </g>
+          <rect class="sala" id="s8-copa" x="350" y="340" width="140" height="130" rx="6" fill="#FEF3C7" stroke="#F6AD55" stroke-width="1.5" onclick="showInfo('copa8')"/>
+          <text x="420" y="398" text-anchor="middle" font-size="12" fill="#744210" font-weight="700">☕ Copa 8º</text>
+          <text x="420" y="416" text-anchor="middle" font-size="10" fill="#744210">30 m² · 20 pessoas</text>
+          <rect class="sala" id="s8-wc" x="500" y="340" width="120" height="130" rx="6" fill="#E2E8F0" stroke="#A0AEC0" stroke-width="1.5" onclick="showInfo('wc8')"/>
+          <text x="560" y="410" text-anchor="middle" font-size="12" fill="#4A5568" font-weight="700">🚻 WC · 40m²</text>
+          <rect class="sala" id="s8-rn1" x="630" y="340" width="170" height="130" rx="6" fill="#EBF4FF" stroke="#90CDF4" stroke-width="1.5" onclick="showInfo('reuniao8a')"/>
+          <text x="715" y="398" text-anchor="middle" font-size="12" fill="#2C5282" font-weight="700">📋 Sala Reunião A</text>
+          <text x="715" y="416" text-anchor="middle" font-size="10" fill="#2C5282">Multi-uso · 8 lug.</text>
+          <rect class="sala" id="s8-elev" x="810" y="340" width="150" height="130" rx="6" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="1.5" stroke-dasharray="5,3" onclick="showInfo('circulacao8')"/>
+          <text x="885" y="410" text-anchor="middle" font-size="11" fill="#718096" font-weight="600">🛗 Elevadores</text>
+          <g fill="none" stroke="#48BB78" stroke-width="1" opacity="0.6">
+            <circle cx="230" cy="155" r="12"/><text x="230" y="159" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="680" cy="155" r="12"/><text x="680" y="159" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="875" cy="155" r="12"/><text x="875" y="159" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="450" cy="450" r="12"/><text x="450" y="454" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="715" cy="450" r="12"/><text x="715" y="454" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+          </g>
+          <text x="500" y="580" text-anchor="middle" font-size="10" fill="#A0AEC0">← FACHADA NORTE (46 m) →</text>
+        </svg>
+      </div>
+    </div>
+    <div class="andar" id="andar-1">
+      <div class="plant-wrapper">
+        <div class="plant-title">9º Andar — Financeiro · Fiscal · Administrativo · Jurídico &amp; Compliance · Contabilidade</div>
+        <div class="plant-sub">Área total: 1.060 m² · Refeitório 200 m² · Sala Cofre · Salas de Reunião · Jurídico</div>
+        <svg class="planta" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="960" height="560" rx="8" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="2"/>
+          <rect x="20" y="270" width="960" height="60" fill="#EDF2F7"/>
+          <text x="500" y="305" text-anchor="middle" font-size="11" fill="#A0AEC0" font-weight="600">CORREDOR PRINCIPAL</text>
+          <rect class="sala" id="s9-fin" x="40" y="40" width="260" height="220" rx="6" fill="#C6F6D5" stroke="#48BB78" stroke-width="1.5" onclick="showInfo('financeiro')"/>
+          <text x="170" y="140" text-anchor="middle" font-size="13" fill="#22543D" font-weight="700">💰 Financeiro</text>
+          <text x="170" y="158" text-anchor="middle" font-size="11" fill="#22543D">200 m² · 18 estações</text>
+          <rect class="sala" id="s9-cont" x="310" y="40" width="160" height="220" rx="6" fill="#FEFCBF" stroke="#D69E2E" stroke-width="1.5" onclick="showInfo('contabilidade')"/>
+          <text x="390" y="148" text-anchor="middle" font-size="12" fill="#744210" font-weight="700">📊 Contabilidade</text>
+          <text x="390" y="166" text-anchor="middle" font-size="10" fill="#744210">100 m² · 8 est.</text>
+          <rect class="sala" id="s9-fisc" x="480" y="40" width="160" height="110" rx="6" fill="#BEE3F8" stroke="#63B3ED" stroke-width="1.5" onclick="showInfo('fiscal')"/>
+          <text x="560" y="90" text-anchor="middle" font-size="12" fill="#2C5282" font-weight="700">🧾 Fiscal</text>
+          <text x="560" y="108" text-anchor="middle" font-size="10" fill="#2C5282">80 m² · 8 est.</text>
+          <rect class="sala" id="s9-cofre" x="650" y="40" width="110" height="110" rx="6" fill="#FEB2B2" stroke="#FC8181" stroke-width="2" onclick="showInfo('cofre')"/>
+          <text x="705" y="90" text-anchor="middle" font-size="12" fill="#742A2A" font-weight="700">🔐 Cofre</text>
+          <text x="705" y="108" text-anchor="middle" font-size="10" fill="#742A2A">15 m² · Biométrico</text>
+          <rect class="sala" id="s9-rnf" x="770" y="40" width="190" height="110" rx="6" fill="#E9D8FD" stroke="#9F7AEA" stroke-width="1.5" onclick="showInfo('reuniao9a')"/>
+          <text x="865" y="90" text-anchor="middle" font-size="12" fill="#44337A" font-weight="700">📋 Reun. Fiscal</text>
+          <text x="865" y="108" text-anchor="middle" font-size="10" fill="#44337A">Auditoria · 25 m² · 6 lug.</text>
+          <rect class="sala" id="s9-jur" x="480" y="160" width="290" height="100" rx="6" fill="#FED7E2" stroke="#F687B3" stroke-width="1.5" onclick="showInfo('juridico')"/>
+          <text x="625" y="205" text-anchor="middle" font-size="12" fill="#702459" font-weight="700">⚖️ Jurídico &amp; Compliance</text>
+          <text x="625" y="223" text-anchor="middle" font-size="10" fill="#702459">120 m² · 10 est. · DPO · Compliance Officer</text>
+          <rect class="sala" id="s9-rnjur" x="780" y="160" width="180" height="100" rx="6" fill="#FED7E2" stroke="#F687B3" stroke-width="1.5" onclick="showInfo('sala-diligencia')"/>
+          <text x="870" y="205" text-anchor="middle" font-size="12" fill="#702459" font-weight="700">🔒 Sala Diligência</text>
+          <text x="870" y="223" text-anchor="middle" font-size="10" fill="#702459">Reunião Sigilosa · 6 lug.</text>
+          <rect class="sala" id="s9-ref" x="40" y="340" width="400" height="200" rx="6" fill="#FEF3C7" stroke="#F6AD55" stroke-width="1.5" onclick="showInfo('refeitorio')"/>
+          <text x="240" y="425" text-anchor="middle" font-size="14" fill="#744210" font-weight="700">🍽 Refeitório Principal</text>
+          <text x="240" y="445" text-anchor="middle" font-size="11" fill="#744210">200 m² · 80 pessoas · Sodexo</text>
+          <rect class="sala" id="s9-imp" x="450" y="340" width="140" height="100" rx="6" fill="#E2E8F0" stroke="#A0AEC0" stroke-width="1.5" onclick="showInfo('impressao')"/>
+          <text x="520" y="388" text-anchor="middle" font-size="12" fill="#4A5568" font-weight="700">🖨 Impressão</text>
+          <rect class="sala" id="s9-wc" x="450" y="450" width="140" height="90" rx="6" fill="#E2E8F0" stroke="#A0AEC0" stroke-width="1.5" onclick="showInfo('wc9')"/>
+          <text x="520" y="498" text-anchor="middle" font-size="12" fill="#4A5568" font-weight="700">🚻 WC 9º</text>
+          <rect class="sala" id="s9-copa" x="600" y="340" width="140" height="100" rx="6" fill="#FEF3C7" stroke="#F6AD55" stroke-width="1.5" onclick="showInfo('copa9')"/>
+          <text x="670" y="388" text-anchor="middle" font-size="12" fill="#744210" font-weight="700">☕ Copa 9º</text>
+          <rect class="sala" id="s9-adm" x="750" y="340" width="210" height="200" rx="6" fill="#E6FFFA" stroke="#38B2AC" stroke-width="1.5" onclick="showInfo('administrativo')"/>
+          <text x="855" y="435" text-anchor="middle" font-size="13" fill="#234E52" font-weight="700">🗂 Administrativo</text>
+          <text x="855" y="453" text-anchor="middle" font-size="11" fill="#234E52">120 m² · 12 est.</text>
+          <g fill="none" stroke="#48BB78" stroke-width="1" opacity="0.6">
+            <circle cx="170" cy="250" r="12"/><text x="170" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="390" cy="250" r="12"/><text x="390" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="680" cy="250" r="12"/><text x="680" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="870" cy="250" r="12"/><text x="870" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="andar" id="andar-2">
+      <div class="plant-wrapper">
+        <div class="plant-title">10º Andar — Diretoria Executiva · Boardroom · RH · Marketing · Estúdio</div>
+        <div class="plant-sub">Área total: 1.080 m² · CEO/CIO · 11 Diretores · Sala do Conselho · Recepção Executiva · Wellness</div>
+        <svg class="planta" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="960" height="580" rx="8" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="2"/>
+          <rect x="20" y="270" width="960" height="50" fill="#EDF2F7"/>
+          <text x="500" y="300" text-anchor="middle" font-size="11" fill="#A0AEC0" font-weight="600">CORREDOR EXECUTIVO</text>
+          <rect class="sala" id="s10-rec" x="40" y="40" width="180" height="220" rx="6" fill="#E9D8FD" stroke="#9F7AEA" stroke-width="1.5" onclick="showInfo('recepcao10')"/>
+          <text x="130" y="145" text-anchor="middle" font-size="13" fill="#44337A" font-weight="700">🏛 Recepção</text>
+          <text x="130" y="163" text-anchor="middle" font-size="10" fill="#44337A">Lobby Exec. · 60 m²</text>
+          <rect class="sala" id="s10-ceo" x="230" y="40" width="130" height="100" rx="6" fill="#1A1A2E" stroke="#0F3460" stroke-width="2" onclick="showInfo('ceo')"/>
+          <text x="295" y="85" text-anchor="middle" font-size="12" fill="#FFFFFF" font-weight="700">👑 CEO/CIO</text>
+          <text x="295" y="103" text-anchor="middle" font-size="10" fill="#a0c4e8">35 m² · André Gonçalves</text>
+          <rect class="sala" id="s10-d1" x="370" y="40" width="90" height="100" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretor de Operações','Carlos Eduardo Santos')"/>
+          <text x="415" y="90" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Operações</text>
+          <rect class="sala" id="s10-d2" x="468" y="40" width="90" height="100" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretora Financeira','Mariana Costa')"/>
+          <text x="513" y="90" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Financeiro</text>
+          <rect class="sala" id="s10-d3" x="566" y="40" width="90" height="100" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretor Fiscal','Paulo Roberto Neves')"/>
+          <text x="611" y="90" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Fiscal</text>
+          <rect class="sala" id="s10-d4" x="664" y="40" width="90" height="100" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretora de Marketing','Beatriz Oliveira')"/>
+          <text x="709" y="90" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Marketing</text>
+          <rect class="sala" id="s10-d5" x="762" y="40" width="90" height="100" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretora de RH','Fernanda Lima')"/>
+          <text x="807" y="90" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. RH</text>
+          <rect class="sala" id="s10-d6" x="860" y="40" width="100" height="100" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretor de TI','Ricardo Matos')"/>
+          <text x="910" y="90" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. TI</text>
+          <rect class="sala" id="s10-d7" x="230" y="150" width="105" height="110" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretor de Produto','Thiago Araújo')"/>
+          <text x="282" y="205" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Produto</text>
+          <rect class="sala" id="s10-d8" x="343" y="150" width="105" height="110" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretora Supply Chain','Luciana Borges')"/>
+          <text x="395" y="205" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Supply</text>
+          <rect class="sala" id="s10-d9" x="456" y="150" width="105" height="110" rx="4" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('diretor','Diretor Administrativo','Marcos Pereira')"/>
+          <text x="508" y="205" text-anchor="middle" font-size="9" fill="#E2E8F0" font-weight="600">Dir. Adm.</text>
+          <rect class="sala" id="s10-d10" x="569" y="150" width="105" height="110" rx="4" fill="#702459" stroke="#F687B3" stroke-width="1.5" onclick="showInfo('diretor','Diretora Jurídica e Compliance','Dra. Camila Avelar')"/>
+          <text x="621" y="205" text-anchor="middle" font-size="9" fill="#FED7E2" font-weight="600">Dir. Jurídico</text>
+          <rect class="sala" id="s10-d11" x="682" y="150" width="105" height="110" rx="4" fill="#744210" stroke="#D69E2E" stroke-width="1.5" onclick="showInfo('diretor','Diretora de Contabilidade','Cintia Drummond')"/>
+          <text x="734" y="205" text-anchor="middle" font-size="9" fill="#FEFCBF" font-weight="600">Dir. Contab.</text>
+          <rect class="sala" id="s10-board" x="795" y="150" width="165" height="110" rx="6" fill="#1A1A2E" stroke="#00B894" stroke-width="2" onclick="showInfo('boardroom')"/>
+          <text x="877" y="198" text-anchor="middle" font-size="12" fill="#FFFFFF" font-weight="700">🏛 Boardroom</text>
+          <text x="877" y="216" text-anchor="middle" font-size="10" fill="#00B894">80 m² · WebEx 85" · 16 lug.</text>
+          <rect class="sala" id="s10-rh" x="40" y="330" width="200" height="160" rx="6" fill="#C6F6D5" stroke="#48BB78" stroke-width="1.5" onclick="showInfo('rh')"/>
+          <text x="140" y="405" text-anchor="middle" font-size="13" fill="#22543D" font-weight="700">👥 RH</text>
+          <text x="140" y="423" text-anchor="middle" font-size="10" fill="#22543D">80 m² · 8 estações</text>
+          <rect class="sala" id="s10-mkt" x="250" y="330" width="260" height="160" rx="6" fill="#FEFCBF" stroke="#D69E2E" stroke-width="1.5" onclick="showInfo('marketing')"/>
+          <text x="380" y="405" text-anchor="middle" font-size="13" fill="#744210" font-weight="700">📣 Marketing</text>
+          <text x="380" y="423" text-anchor="middle" font-size="10" fill="#744210">120 m² · 10 est. (iMac/Wacom)</text>
+          <rect class="sala" id="s10-est" x="520" y="330" width="140" height="160" rx="6" fill="#2D3748" stroke="#4A5568" stroke-width="1.5" onclick="showInfo('estudio')"/>
+          <text x="590" y="405" text-anchor="middle" font-size="12" fill="#FFFFFF" font-weight="700">🎬 Estúdio</text>
+          <text x="590" y="423" text-anchor="middle" font-size="10" fill="#A0AEC0">25 m² · Green Screen</text>
+          <rect class="sala" id="s10-sea" x="670" y="330" width="155" height="80" rx="6" fill="#EBF4FF" stroke="#90CDF4" stroke-width="1.5" onclick="showInfo('sala-exec-a')"/>
+          <text x="747" y="373" text-anchor="middle" font-size="12" fill="#2C5282" font-weight="700">Sala Exec. A · 40m²</text>
+          <rect class="sala" id="s10-seb" x="670" y="420" width="155" height="70" rx="6" fill="#EBF4FF" stroke="#90CDF4" stroke-width="1.5" onclick="showInfo('sala-exec-b')"/>
+          <text x="747" y="458" text-anchor="middle" font-size="12" fill="#2C5282" font-weight="700">Sala Exec. B · 25m²</text>
+          <rect class="sala" id="s10-well" x="835" y="330" width="125" height="80" rx="6" fill="#E6FFFA" stroke="#38B2AC" stroke-width="1.5" onclick="showInfo('wellness')"/>
+          <text x="897" y="373" text-anchor="middle" font-size="12" fill="#234E52" font-weight="700">🧘 Wellness</text>
+          <rect class="sala" id="s10-wc" x="835" y="420" width="125" height="70" rx="6" fill="#E2E8F0" stroke="#A0AEC0" stroke-width="1.5" onclick="showInfo('wc10')"/>
+          <text x="897" y="458" text-anchor="middle" font-size="12" fill="#4A5568" font-weight="700">🚻 WC 10º</text>
+          <rect class="sala" id="s10-elev" x="40" y="500" width="960" height="90" rx="6" fill="#F7FAFC" stroke="#CBD5E0" stroke-width="1" stroke-dasharray="6,3" onclick="showInfo('circulacao10')"/>
+          <text x="500" y="550" text-anchor="middle" font-size="11" fill="#718096" font-weight="600">🛗 CIRCULAÇÃO · ELEVADORES · ESCADAS · SAÍDA DE EMERGÊNCIA · 235 m²</text>
+          <g fill="none" stroke="#48BB78" stroke-width="1" opacity="0.6">
+            <circle cx="130" cy="250" r="12"/><text x="130" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="500" cy="250" r="12"/><text x="500" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+            <circle cx="877" cy="250" r="12"/><text x="877" y="254" text-anchor="middle" font-size="8" fill="#48BB78">AP</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="panel">
+    <div class="panel-empty" id="panel-empty">
+      <div class="icon-big">🏢</div>
+      <p>Clique em qualquer ambiente na planta para ver os detalhes de infraestrutura, capacidade e equipamentos.</p>
+    </div>
+    <div id="panel-content" style="display:none; flex-direction:column; height:100%;">
+      <div class="panel-header" id="panel-header">
+        <h3 id="panel-nome"></h3>
+        <span class="area-badge" id="panel-area"></span>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+  </div>
+</div>
+<div class="legenda">
+  <span class="legenda-title">Legenda:</span>
+  <div class="leg-item"><div class="leg-cor" style="background:#BEE3F8;border:1px solid #63B3ED"></div>Open Space / TI</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#1A1A2E;border:1px solid #0F3460"></div>Diretoria CEO / Boardroom</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#2D3748;border:1px solid #4A5568"></div>Salas Diretores</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#FBB6CE;border:1px solid #FC8181"></div>CPD / Cofre / Segurança</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#FED7AA;border:1px solid #ED8936"></div>NOC / SOC</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#EBF4FF;border:1px solid #90CDF4"></div>Salas de Reunião</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#FEF3C7;border:1px solid #F6AD55"></div>Copa / Refeitório</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#E2E8F0;border:1px solid #A0AEC0"></div>WC / Circulação</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#FED7E2;border:1px solid #F687B3"></div>Jurídico &amp; Compliance</div>
+  <div class="leg-item"><div class="leg-cor" style="background:#48BB78;border-radius:50%;width:10px;height:10px"></div>AP Wi-Fi Meraki</div>
+</div>
+<script>
+const ambientes = {
+  'ti': { nome:'Open Space — TI', area:'320 m² · 38 estações', infos:[{icon:'💻',label:'Equipamentos',value:'38× Lenovo ThinkCentre M90s (i7/16GB/SSD 512GB)'},{icon:'🖥',label:'Monitores',value:'76× LG 24" Full HD (dual por estação)'},{icon:'🎧',label:'Periféricos',value:'Headsets Jabra Evolve2 55 · Mouse+Teclado Lenovo'},{icon:'🔌',label:'Rede',value:'80 pontos Cat6 · PoE para Cisco IP 8861'},{icon:'📡',label:'Wi-Fi',value:'3× AP Cisco Meraki MR46'},{icon:'🔐',label:'Acesso',value:'Crachá RFID + Biométrico — entrada restrita'}], tags:['ThinkCentre M90s','Dual Monitor','Cisco Meraki','Cat6'] },
+  'cpd': { nome:'CPD — Sala de Servidores', area:'20 m² · Acesso Restrito', infos:[{icon:'🖥',label:'Servidores',value:'4× Dell PowerEdge R750xs (32 cores/256GB RAM/10TB SSD)'},{icon:'🗄',label:'Storage',value:'Dell PowerVault ME5012 — 48TB SAS redundante'},{icon:'🔀',label:'Switch Core',value:'2× Cisco Catalyst 9300L-48T (empilhados/redundância)'},{icon:'🔥',label:'Firewall',value:'Fortinet FortiGate 200F (ativo-passivo/HA)'},{icon:'⚡',label:'Energia',value:'2× APC Smart-UPS SRT 10kVA + Gerador 80kVA'},{icon:'❄️',label:'AC Precision',value:'2× Emerson 12TR (N+1)'},{icon:'🔐',label:'Acesso',value:'Biométrico (digital+vascular) + PIN — log 24×7'},{icon:'☁️',label:'Azure',value:'ExpressRoute 1Gbps conectado ao CPD'}], tags:['Dell PowerEdge','FortiGate 200F','APC SRT','ExpressRoute','N+1'] },
+  'noc': { nome:'Sala NOC/SOC', area:'60 m² · 12 lugares', infos:[{icon:'📺',label:'Videowall',value:'3× Samsung 55" (monitoramento 24×7/dashboards)'},{icon:'📹',label:'Videoconf.',value:'Poly Studio E70 + Cisco WebEx Suite'},{icon:'🖊',label:'Lousa',value:'Wacom 86" + Lousa branca magnética 3m'},{icon:'💻',label:'Workstations NOC',value:'4× Dell Precision T5570 (analistas SOC)'},{icon:'📡',label:'SIEM',value:'Microsoft Sentinel — dashboards ao vivo'}], tags:['Videowall 55"','Poly E70','MS Sentinel','CAB Weekly'] },
+  'hd': { nome:'Help Desk / Service Desk', area:'40 m² · 8 posições', infos:[{icon:'🎧',label:'Posições',value:'8× estações · Headset Jabra BIZ 2300 · 2 monitores'},{icon:'📞',label:'Telefonia',value:'Cisco IP Phone 8861 + Vivo PABX Cloud'},{icon:'🎫',label:'ITSM',value:'ServiceNow — SLA: N1 15min · N2 4h · N3 8h'},{icon:'📋',label:'Canais',value:'Telefone 0800 · Chat Teams · WhatsApp Corp.'}], tags:['ServiceNow','Jabra BIZ','SLA 15min'] },
+  'estoque-ti': { nome:'Sala de Estoque de TI', area:'25 m²', infos:[{icon:'💻',label:'Spare Notebooks',value:'5× ThinkPad T14s (hot-swap gerentes)'},{icon:'📱',label:'Tablets',value:'10× Samsung Galaxy Tab S8 (reserva lojas)'},{icon:'🏷',label:'CMDB',value:'ServiceNow — todo ativo rastreado'}], tags:['CMDB','Hot-swap','Spare Parts'] },
+  'discovery': { nome:'Sala Discovery', area:'25 m² · 6 lugares', infos:[{icon:'📺',label:'Display',value:'TV 65" Samsung Neo QLED + Chromecast Enterprise'},{icon:'🖊',label:'Colaboração',value:'Quadro branco 2,4m + Kanban físico'},{icon:'🎯',label:'Uso',value:'Sprint Planning · Design Thinking · Refinamento'}], tags:['TV 65"','Design Thinking','Sprint Planning'] },
+  'produto': { nome:'Open Space — Produto & UX', area:'120 m² · 10 estações', infos:[{icon:'🖥',label:'iMac',value:'3× Apple iMac 24" M3 (UX/UI Designers)'},{icon:'💻',label:'Notebooks',value:'7× ThinkPad T14s (POs e Analistas)'},{icon:'🎨',label:'Wacom',value:'3× Wacom Intuos Pro Large'}], tags:['iMac M3','Wacom Pro','Figma','Hotjar'] },
+  'supply': { nome:'Open Space — Supply Chain', area:'180 m² · 14 estações', infos:[{icon:'💻',label:'Equipamentos',value:'14× ThinkCentre M90s + Monitor 27"'},{icon:'📊',label:'Sistemas',value:'SAP Business One · Power BI · TOTVS WMS'}], tags:['SAP B1','Power BI','27" Monitor'] },
+  'copa8': { nome:'Copa 8º Andar', area:'30 m²', infos:[{icon:'☕',label:'Café',value:"De'Longhi Dinamica Plus (expresso/cappuccino)"},{icon:'🧊',label:'Geladeira',value:'Brastemp 400L frost-free'}], tags:['Coffee Break'] },
+  'wc8': { nome:'Banheiros 8º Andar', area:'40 m² · Masc + Fem + PCD', infos:[{icon:'🚹',label:'Masculino',value:'4 cubículos · 3 mictórios · 3 pias'},{icon:'🚺',label:'Feminino',value:'4 cubículos · 3 pias · Espelho amplo'},{icon:'♿',label:'PCD',value:'1 cubículo acessível + barras de apoio'},{icon:'🧴',label:'Higiene',value:'Dyson Airblade · Saboneteira automática'}], tags:['PCD','Dyson'] },
+  'reuniao8a': { nome:'Sala de Reunião Multi-uso 8º', area:'25 m² · 8 lugares', infos:[{icon:'📺',label:'Display',value:'TV 65" + Chromecast/HDMI'},{icon:'📹',label:'Videoconf.',value:'Logitech MeetUp + JBL'}], tags:['TV 65"','Logitech MeetUp'] },
+  'circulacao8': { nome:'Circulação 8º · Elevadores', area:'200 m²', infos:[{icon:'🛗',label:'Elevadores',value:'4 Otis (social+serviço+executivo)'},{icon:'🚪',label:'Controle',value:'Catracas Guarita + RFID em todas as portas TI'},{icon:'📦',label:'Lockers',value:'120 armários com cadeado digital'}], tags:['Otis','RFID','Lockers'] },
+  'financeiro': { nome:'Open Space — Financeiro', area:'200 m² · 18 estações', infos:[{icon:'💻',label:'Equipamentos',value:'18× ThinkCentre M90s + Monitor 27" Dell U2722D'},{icon:'📊',label:'Sistemas',value:'SAP B1 · Power BI · Banco Itaú/Bradesco API'},{icon:'🔐',label:'Segurança',value:'Token Digipass para acesso bancário · VPN obrigatória'}], tags:['SAP B1','Power BI','Token Digipass'] },
+  'contabilidade': { nome:'Open Space — Contabilidade', area:'100 m² · 8 estações', infos:[{icon:'📊',label:'Sistemas',value:'SAP B1 · SPED Contábil · Domínio Sistemas'},{icon:'🤝',label:'Auditoria',value:'Grant Thornton — acesso remoto auditado'},{icon:'🖨',label:'Arquivo',value:'Fujitsu fi-7900 para documentos fiscais'}], tags:['SAP B1','SPED','Grant Thornton'] },
+  'fiscal': { nome:'Open Space — Fiscal', area:'80 m² · 8 estações', infos:[{icon:'📊',label:'Sistemas',value:'Linx NF-e · SPED Fiscal · NFe.io · ReceitaNet'},{icon:'🔏',label:'Certificado Digital',value:'e-CNPJ A3 em HSM — cofre adjacente'}], tags:['NF-e','SPED Fiscal','e-CNPJ A3','HSM'] },
+  'cofre': { nome:'Sala Cofre / Arquivo', area:'15 m² · Biométrico', infos:[{icon:'🔐',label:'Cofre',value:'Perto Protect Fire 4 — 2h resistência ao fogo'},{icon:'🗄',label:'Conteúdo',value:'Contratos · Certificados A3 (HSM) · Atas societárias'},{icon:'👁',label:'Acesso',value:'Digital + PIN + câmera IP 4K — log 24×7'}], tags:['Perto Fire','HSM','CFTV 4K'] },
+  'reuniao9a': { nome:'Sala Reunião Fiscal/Auditoria', area:'25 m² · 6 lugares', infos:[{icon:'📺',label:'Display',value:'TV 55" Samsung + HDMI'},{icon:'🤝',label:'Uso',value:'Grant Thornton · Receita Federal'},{icon:'🔒',label:'Privacidade',value:'Isolamento acústico · Persiana retrátil'}], tags:['Auditoria','Isolamento Acústico'] },
+  'juridico': { nome:'Open Space — Jurídico & Compliance', area:'120 m² · 10 estações', infos:[{icon:'💻',label:'Equipamentos',value:'10× ThinkPad T14s Gen4 (mobilidade para audiências)'},{icon:'📊',label:'Sistemas',value:'Astrea LegalTech · DocuSign · OneDrive'},{icon:'🔐',label:'DPO',value:'Estação dedicada com acesso isolado LGPD'},{icon:'⚖️',label:'Compliance',value:'Canal de Denúncias monitorado pelo Compliance Officer'}], tags:['DocuSign','Astrea','DPO','Canal Denúncias'] },
+  'sala-diligencia': { nome:'Sala de Diligência Sigilosa', area:'20 m² · 6 lugares', infos:[{icon:'🔒',label:'Privacidade',value:'Sem janelas · Isolamento total · Chave de segurança'},{icon:'🚫',label:'Dispositivos',value:'Celulares proibidos — regra de compliance'},{icon:'📋',label:'Recursos',value:'Mesa oval · Blocos físicos · Sem telas fixas'}], tags:['Sigiloso','Compliance','Due Diligence'] },
+  'refeitorio': { nome:'Refeitório Principal 9º', area:'200 m² · 80 pessoas', infos:[{icon:'🍽',label:'Operador',value:'Sodexo On-site — executivo/vegetariano/vegano diários'},{icon:'🪑',label:'Mobiliário',value:'20 mesas de 4 lugares + buffet self-service'},{icon:'⏰',label:'Horários',value:'Café 7h-9h · Almoço 11h30-14h · Lanche 16h-17h'},{icon:'♿',label:'Acessibilidade',value:'PCD · Braille · Cadeiras adaptadas'}], tags:['Sodexo','80 pessoas','Sustentável'] },
+  'impressao': { nome:'Sala de Impressão 9º', area:'15 m²', infos:[{icon:'🖨',label:'Equipamentos',value:'2× HP LaserJet M607 A3 · Scanner A0 Contex'},{icon:'🔐',label:'Controle',value:'PIN de crachá — auditoria de impressão'}], tags:['HP LaserJet','Scanner A0'] },
+  'wc9': { nome:'Banheiros 9º', area:'40 m² · PCD', infos:[{icon:'🚻',label:'Instalações',value:'4 cubículos Masc + 4 Fem + PCD'},{icon:'🚿',label:'Ducha',value:'1 ducha (equipe que vai ao CD)'}], tags:['PCD','Dyson'] },
+  'copa9': { nome:'Copa 9º Andar', area:'20 m²', infos:[{icon:'☕',label:'Café',value:'Nespresso Profissional + Dolce Gusto'},{icon:'🧊',label:'Refrigeração',value:'Geladeira 300L + Freezer 150L'}], tags:['Nespresso'] },
+  'administrativo': { nome:'Open Space — Administrativo', area:'120 m² · 12 estações', infos:[{icon:'📊',label:'Sistemas',value:'SAP B1 · Solides RH · DocuSign'},{icon:'📞',label:'Recepção',value:'2 posições com Cisco IP Phone 8861'}], tags:['SAP B1','DocuSign','Almoxarifado'] },
+  'recepcao10': { nome:'Recepção Lobby Executivo 10º', area:'60 m²', infos:[{icon:'📺',label:'Display',value:'TV 65" institucional (vídeo Nexora loop)'},{icon:'📟',label:'Totem',value:'Check-in visitantes integrado ao Outlook'},{icon:'📷',label:'CFTV',value:'3 câmeras IP 4K'}], tags:['Totem Check-in','CFTV 4K'] },
+  'ceo': { nome:'Sala CEO/CIO — André Gonçalves', area:'35 m²', infos:[{icon:'💻',label:'Workstation',value:'ThinkPad X1 Carbon Gen12 (i7/32GB/SSD 1TB)'},{icon:'🖥',label:'Monitor',value:'LG 34" UltraWide Curvo (3440×1440)'},{icon:'📹',label:'Videoconf.',value:'Logitech Brio 4K · WebEx desktop'},{icon:'🛋',label:'Mobiliário',value:'Mesa executiva Hoeffner · Sofá 3 lug.'}], tags:['X1 Carbon','34" UltraWide','Logitech Brio 4K'] },
+  'diretor': { nome:'', area:'20 m² · Sala Individual', infos:[{icon:'💻',label:'Notebook',value:'ThinkPad T14s Gen4 (i7/32GB/SSD 512GB)'},{icon:'🖥',label:'Monitor',value:'Dell U2722D 27" 4K + suporte articulado'},{icon:'🪑',label:'Mobiliário',value:'Mesa executiva + Herman Miller Aeron'}], tags:['ThinkPad T14s','Dell 27" 4K','Herman Miller'] },
+  'boardroom': { nome:'Boardroom — Sala do Conselho', area:'80 m² · 16 lugares', infos:[{icon:'📺',label:'Sistema AV',value:'Cisco WebEx Board 85" (touch/videoconf./whiteboard)'},{icon:'🎤',label:'Áudio',value:'Shure MXA910 (array teto) · Som surround'},{icon:'🪑',label:'Mesa',value:'Oval jacarandá 16 lugares (sob medida)'},{icon:'💡',label:'Iluminação',value:'Philips Hue Business (Apresentação/Reunião)'},{icon:'🔒',label:'Segurança',value:'Biométrico + PIN · Película privativa eletrônica'}], tags:['WebEx Board 85"','Shure MXA910','Hue Business','Wi-Fi 6E'] },
+  'rh': { nome:'Open Space — RH', area:'80 m² · 8 estações', infos:[{icon:'📊',label:'Sistemas',value:'Solides · ADP · eSocial · LinkedIn Recruiter'},{icon:'🚪',label:'Sala Entrevistas',value:'Mesa 6 lug. · Gravador Sony PCM-A10 · Sem câmeras'},{icon:'📱',label:'Avaliações',value:'iPads — Gupy / Kenoby'}], tags:['Solides','ADP','eSocial','Gupy'] },
+  'marketing': { nome:'Open Space — Marketing', area:'120 m² · 10 estações', infos:[{icon:'🖥',label:'Equipamentos',value:'3× iMac 27" M3 · 7× ThinkPad T14s'},{icon:'🎨',label:'Design',value:'3× Wacom Intuos Pro Large · Adobe CC · Figma Org'},{icon:'📊',label:'Sistemas',value:'RD Station · Salesforce MKT Cloud · GA4 · Meta Ads'}], tags:['iMac M3','Wacom','Adobe CC','Figma'] },
+  'estudio': { nome:'Estúdio de Conteúdo', area:'25 m²', infos:[{icon:'🎬',label:'Câmera',value:'Sony ZV-E10 4K + Lente 16-50mm + Manfrotto'},{icon:'💡',label:'Iluminação',value:'2× Ring Light 18" + Softbox + LED regulável'},{icon:'🎙',label:'Áudio',value:'Rode PodMic + Focusrite Scarlett Solo'},{icon:'🟩',label:'Background',value:'Green Screen 3×2,5m + Fundos Nexora'},{icon:'🖥',label:'Edição',value:'MacBook Pro M3 + Premiere Pro + CapCut'}], tags:['Sony ZV-E10','Rode PodMic','Green Screen','Premiere Pro'] },
+  'sala-exec-a': { nome:'Sala Executiva A', area:'40 m² · 12 lugares', infos:[{icon:'📺',label:'Display',value:'Samsung 75" Neo QLED 4K'},{icon:'📹',label:'Videoconf.',value:'Poly E70 + Cisco WebEx'},{icon:'🖊',label:'Lousa',value:'Wacom 86" + Lousa branca 2,4m'}], tags:['Samsung 75"','Poly E70','Wacom 86"'] },
+  'sala-exec-b': { nome:'Sala Executiva B', area:'25 m² · 8 lugares', infos:[{icon:'📺',label:'Display',value:'Samsung 55" + Chromecast 4K Enterprise'},{icon:'🎯',label:'Uso',value:'1-on-1s diretoria · Entrevistas executivas'}], tags:['Samsung 55"'] },
+  'wellness': { nome:'Sala Wellness / Descompressão', area:'30 m²', infos:[{icon:'🎮',label:'Games',value:'PS5 + Xbox Series X + TV 65" + 4 controles'},{icon:'📚',label:'Biblioteca',value:'200 títulos (tech, negócios, autoconhecimento)'},{icon:'☕',label:'Café',value:'Breville Oracle Touch'},{icon:'🎵',label:'Áudio',value:'Sonos Era 300 (Spatial Audio)'}], tags:['PS5','Xbox','Sonos','Breville Oracle'] },
+  'wc10': { nome:'Banheiros 10º (Executivo)', area:'50 m² · 5 cubículos + PCD', infos:[{icon:'🚻',label:'Instalações',value:'5 Masc + 5 Fem + 2 PCD + 1 Privativo executivo'},{icon:'🚿',label:'Ducha',value:'2 duchas (Masc + Fem)'},{icon:'🧴',label:'Amenities',value:'Dyson Airblade V · Rituals · Loção corporal'}], tags:['Dyson Airblade','Rituals','Privativo Conselho'] },
+  'circulacao10': { nome:'Circulação 10º · Elevadores Executivos', area:'235 m²', infos:[{icon:'🛗',label:'Elevadores',value:'Otis ElevAce — controle biométrico exclusivo 10º'},{icon:'🔒',label:'Controle',value:'Catraca biométrica + CFTV 4K no lobby'},{icon:'📍',label:'Acessibilidade',value:'Braille + piso tátil em toda circulação'}], tags:['Acesso Biométrico','CFTV 4K','Braille'] }
+};
+let salaAtual = null;
+function setAndar(idx) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.andar').forEach((a,i) => a.classList.toggle('active', i===idx));
+  fecharPanel();
+}
+function fecharPanel() {
+  document.getElementById('panel-empty').style.display = 'flex';
+  document.getElementById('panel-content').style.display = 'none';
+  if (salaAtual) { salaAtual.classList.remove('sala-selected'); salaAtual = null; }
+}
+function showInfo(key, nomeExtra, subExtra) {
+  const d = ambientes[key];
+  if (!d) return;
+  const nomeReal = nomeExtra ? nomeExtra : d.nome;
+  const subReal = subExtra ? subExtra + ' · ' + d.area : d.area;
+  document.getElementById('panel-nome').textContent = nomeReal;
+  document.getElementById('panel-area').textContent = subReal;
+  let html = '';
+  d.infos.forEach(i => {
+    html += '<div class="info-row"><div class="info-icon">'+i.icon+'</div><div><div class="info-label">'+i.label+'</div><div class="info-value">'+i.value+'</div></div></div>';
+  });
+  if (d.tags && d.tags.length) {
+    html += '<div class="info-row"><div class="info-icon">🏷</div><div><div class="info-label">Tecnologias / Destaques</div><div class="tag-list">'+d.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div></div></div>';
+  }
+  document.getElementById('panel-body').innerHTML = html;
+  document.getElementById('panel-empty').style.display = 'none';
+  document.getElementById('panel-content').style.display = 'flex';
+}
+</script>
+</body>
+</html>
